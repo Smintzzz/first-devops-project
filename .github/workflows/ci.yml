@@ -1,0 +1,19 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Получить код репозитория
+        uses: actions/checkout@v7
+      - name: Проверить структуру проекта
+        run: |
+          test -f README.md
+          test -d src && test -d docs && test -d tests
+      - name: Собрать Docker-образ
+        run: docker build -t first-devops-project:${{ github.sha }} .
+      - name: Запустить контейнер
+        run: docker run --rm first-devops-project:${{ github.sha }}
